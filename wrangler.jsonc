@@ -1,0 +1,6 @@
+{
+  "name": "mess-app",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["python_workers"]
+}
