@@ -1,10 +1,13 @@
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import FastAPI, Request
 from pydantic import BaseModel, Field
 from workers import asgi
 
-app = FastAPI()
+from menu import WEEK
+
+app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
 
 
 # The shape a rating must have
@@ -14,17 +17,11 @@ class Rating(BaseModel):
     browser_id: str = Field(min_length=36, max_length=36)
 
 
-# Sample menu for now, not the real mess menu
-MENU = {
-    "breakfast": ["Idli", "Sambar", "Chutney"],
-    "lunch": ["Rice", "Dal", "Curd"],
-    "dinner": ["Chapati", "Paneer curry", "Rice"],
-}
-
-
 @app.get("/menu")
 def read_menu():
-    return MENU
+    india = timezone(timedelta(hours=5, minutes=30))
+    today = datetime.now(india).strftime("%A")
+    return WEEK[today]
 
 
 @app.post("/rate")

@@ -10,6 +10,19 @@ Students can see today's mess menu and rate each meal.
 - Login or user accounts
 - Written comments on meals
 
+## Live
+https://mess-app.lalitha-projects.workers.dev
+
+## Run and deploy
+- Create the local table (first time): `uv run pywrangler d1 execute mess-db --local --file=schema.sql`
+- Run on your laptop: `uv run pywrangler dev`
+- Publish: `uv run pywrangler deploy`
+
+## Known limitations
+- Ratings can be faked with a private window or a script
+- Meals can be rated at any time of day
+- The Kadamba (Veg) menu is a copy and must be updated by hand in `src/menu.py`
+
 ## Setup
 - Node.js v24.24.0
 - uv 0.13.15
