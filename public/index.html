@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mess App</title>
+</head>
+<body>
+  <h1>Today's menu</h1>
+  <div id="menu">Loading...</div>
+  <p id="message"></p>
+
+  <script>
+    async function showMenu() {
+      const response = await fetch("/menu");
+      const menu = await response.json();
+
+      const box = document.getElementById("menu");
+      box.textContent = "";
+
+      for (const meal in menu) {
+        const title = document.createElement("h2");
+        title.textContent = meal;
+
+        const food = document.createElement("p");
+        food.textContent = menu[meal].join(", ");
+
+        box.append(title, food);
+
+        for (let stars = 1; stars <= 5; stars++) {
+          const button = document.createElement("button");
+          button.textContent = stars;
+          button.addEventListener("click", () => sendRating(meal, stars));
+          box.append(button);
+        }
+
+        const average = document.createElement("p");
+        average.id = "average-" + meal;
+        average.textContent = "No ratings yet today";
+        box.append(average);
+      }
+
+      showAverages();
+    }
+
+    async function showAverages() {
+      const response = await fetch("/average");
+      const rows = await response.json();
+
+      for (const row of rows) {
+        const line = document.getElementById("average-" + row.meal);
+        line.textContent = "Average: " + row.average;
+      }
+    }
+
+    async function sendRating(meal, stars) {
+      const response = await fetch("/rate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ meal: meal, stars: stars })
+      });
+
+      const message = document.getElementById("message");
+      if (response.ok) {
+        message.textContent = "Saved " + stars + " for " + meal;
+        showAverages();
+      } else {
+        message.textContent = "Could not save the rating";
+      }
+    }
+
+    showMenu();
+  </script>
+</body>
+</html>

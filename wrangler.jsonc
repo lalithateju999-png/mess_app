@@ -2,5 +2,13 @@
   "name": "mess-app",
   "main": "src/main.py",
   "compatibility_date": "2026-12-09",
-  "compatibility_flags": ["python_workers"]
+  "compatibility_flags": ["python_workers"],
+  "assets": { "directory": "./public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mess-db",
+      "database_id": "local-only-replace-before-deploy"
+    }
+  ]
 }
