@@ -1,7 +1,7 @@
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from typing import Literal
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 from workers import asgi
 
@@ -17,15 +17,27 @@ class Rating(BaseModel):
     browser_id: str = Field(min_length=36, max_length=36)
 
 
+INDIA = timezone(timedelta(hours=5, minutes=30))
+
+# When rating opens for each meal. It closes when the day ends.
+OPENS_AT = {
+    "breakfast": time(7, 30),
+    "lunch": time(12, 30),
+    "dinner": time(19, 30),
+}
+
+
 @app.get("/menu")
 def read_menu():
-    india = timezone(timedelta(hours=5, minutes=30))
-    today = datetime.now(india).strftime("%A")
+    today = datetime.now(INDIA).strftime("%A")
     return WEEK[today]
 
 
 @app.post("/rate")
 async def rate_meal(rating: Rating, request: Request):
+    if datetime.now(INDIA).time() < OPENS_AT[rating.meal]:
+        raise HTTPException(status_code=403, detail="Rating is not open yet")
+
     db = request.scope["env"].DB
     # date() gives UTC time, so add 5 hours 30 minutes to get India's date
     await db.prepare(

@@ -20,7 +20,7 @@ https://mess-app.lalitha-projects.workers.dev
 
 ## Known limitations
 - Ratings can be faked with a private window or a script
-- Meals can be rated at any time of day
+- Rating opens at 7:30, 12:30 and 19:30 (breakfast, lunch, dinner) and closes at midnight IST
 - The Kadamba (Veg) menu is a copy and must be updated by hand in `src/menu.py`
 
 ## Setup

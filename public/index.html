@@ -71,6 +71,8 @@
       if (response.ok) {
         message.textContent = "Saved " + stars + " for " + meal;
         showAverages();
+      } else if (response.status === 403) {
+        message.textContent = "Rating for " + meal + " is not open yet";
       } else {
         message.textContent = "Could not save the rating";
       }
