@@ -11,6 +11,13 @@
   <p id="message"></p>
 
   <script>
+    // A random ID for this browser, made once and then remembered
+    let browserId = localStorage.getItem("browserId");
+    if (!browserId) {
+      browserId = crypto.randomUUID();
+      localStorage.setItem("browserId", browserId);
+    }
+
     async function showMenu() {
       const response = await fetch("/menu");
       const menu = await response.json();
@@ -57,7 +64,7 @@
       const response = await fetch("/rate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ meal: meal, stars: stars })
+        body: JSON.stringify({ meal: meal, stars: stars, browser_id: browserId })
       });
 
       const message = document.getElementById("message");
