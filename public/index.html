@@ -80,8 +80,16 @@
 
     showMenu();
 
-    // Ask for fresh averages every 10 seconds
-    setInterval(showAverages, 10000);
+    // Every 10 seconds: reload the menu if the date changed, else refresh averages
+    let shownDate = new Date().toDateString();
+    setInterval(() => {
+      if (new Date().toDateString() !== shownDate) {
+        shownDate = new Date().toDateString();
+        showMenu();
+      } else {
+        showAverages();
+      }
+    }, 10000);
   </script>
 </body>
 </html>
